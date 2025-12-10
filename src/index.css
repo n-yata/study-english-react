@@ -14,6 +14,9 @@ body {
 
 #root {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -169,6 +172,8 @@ body {
 
 .question-text {
   margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .input-area {
@@ -418,8 +423,11 @@ body {
   padding: 4px 6px;
   border-radius: 6px;
   margin-bottom: 4px;
-  overflow-x: auto;
-  white-space: pre;
+  /* モバイルで右にはみ出さないように、折り返し優先にする */
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
 }
 
 .diff-line-label {
